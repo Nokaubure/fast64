@@ -5,3 +5,4 @@ __pycache__/
 fast64_updater/
 .python-version
 .idea
+/.tmp-crash-investigation

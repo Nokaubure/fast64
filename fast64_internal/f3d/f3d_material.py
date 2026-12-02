@@ -2438,7 +2438,11 @@ def has_f3d_nodes(material: Material):
 @persistent
 def load_handler(dummy):
     logger.info("Checking for base F3D material library.")
-    for lib in bpy.data.libraries:
+    # fixed a bug where opening maps made in another version of fast64 would crash blender
+    for lib_name in list(bpy.data.libraries.keys()):
+        lib = bpy.data.libraries.get(lib_name)
+        if lib is None:
+            continue
         lib_path = bpy.path.abspath(lib.filepath)
 
         # detect if this is one your addon's libraries here
@@ -4987,7 +4991,7 @@ def mat_register():
     savePresets()
 
     Scene.f3d_type = bpy.props.EnumProperty(
-        name="Microcode", items=enumF3D, default="F3D", update=update_all_material_nodes
+        name="Microcode", items=enumF3D, default="F3DEX2/LX2", update=update_all_material_nodes
     )
 
     # RDP Defaults
